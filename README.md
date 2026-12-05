@@ -79,9 +79,10 @@ public/
   contact details) is taken directly from Gaurav's CV. Nothing is fabricated.
 - Dashboard visuals are **abstract CSS/SVG mockups**, not screenshots of real dashboards, and
   contain no invented business performance numbers.
-- The contact form is a **frontend demo** (no backend). On submit it opens the visitor's email
-  client pre-filled to `gauravrajput25255@gmail.com`.
-- No project is claimed to be publicly deployed.
+- The contact form delivers messages to `gauravrajput25255@gmail.com` via
+  [FormSubmit](https://formsubmit.co) (no backend / no API key). The **first** submission triggers
+  a one-time activation email from FormSubmit — click its link once to start receiving messages.
+- Dashboard previews are abstract mockups, not screenshots of real dashboards.
 
 ## Customising
 
