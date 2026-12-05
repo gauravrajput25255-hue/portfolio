@@ -59,9 +59,15 @@ export default function Contact() {
           message: form.message,
           _subject: `Portfolio enquiry from ${form.name}`,
           _template: 'table',
+          _captcha: 'false',
         }),
       })
-      if (!res.ok) throw new Error(`Request failed (${res.status})`)
+      // FormSubmit returns HTTP 200 even on failure — the real result is in the
+      // JSON body's `success` field, so check that, not just res.ok.
+      const data = (await res.json().catch(() => null)) as { success?: string } | null
+      if (!res.ok || String(data?.success) !== 'true') {
+        throw new Error(`Submission failed (${res.status})`)
+      }
       setStatus('sent')
       setForm({ name: '', email: '', message: '' })
     } catch {
